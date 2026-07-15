@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ZARQEN wordmark — self-made, no third-party logos.
+     Monospace wordmark with a terminal-cursor red accent block. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 32" width="104" height="32" role="img" aria-label="Zarqen">
+  <style>
+    .mark { font-family: "Geist Mono", ui-monospace, Menlo, monospace; font-weight: 600; font-size: 20px; letter-spacing: 0.02em; }
+  </style>
+  <text x="0" y="23" class="mark" fill="#F2ECDD">ZARQEN</text>
+  <!-- terminal cursor block in exposed-copper red -->
+  <rect x="86" y="9" width="10" height="15" fill="#E4483C" />
+</svg>

@@ -1,0 +1,444 @@
+/*
+ * tailwind.css — Tailwind entry stylesheet for CUTWIRE (terminal redesign).
+ *
+ * Geist Mono is the DEFAULT page font (the all-monospace treatment is what
+ * creates the terminal look); Geist (proportional) is used only for large
+ * display headings. Warm dark terminal palette (ink / panel / bone / wire /
+ * signal) with zero border-radius everywhere.
+ *
+ * NOTE ON DEV vs. PROD:
+ *   These component utilities are written as plain CSS property values (using
+ *   the design's hex/rgba tokens directly) rather than @apply, so the exact
+ *   same rules render identically whether the production build consumes this
+ *   file or the dev page uses the mirrored <style> block in index.html (the
+ *   Tailwind Play CDN does not compile this linked file at dev-time).
+ *
+ * Production build:
+ *   npx tailwindcss -i styles/tailwind.css -o styles/main.css --minify
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --ink: #100A08;
+    --panel: #150E0A;
+    --bone: #F2ECDD;
+    --ash: #8B8178;
+    --wire: #E4483C;
+    --signal: #3FB27F;
+    --hairline: rgba(242, 236, 221, 0.14);
+    --hairline-strong: rgba(242, 236, 221, 0.30);
+    --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+html,
+body {
+    background-color: var(--ink);
+}
+
+/* Geist Mono is the DEFAULT font for the whole page — the terminal look. */
+body {
+    font-family: var(--mono);
+    color: var(--bone);
+}
+
+@layer components {
+
+    /* Label-chip eyebrow: bordered, uppercase, tracked mono tag. */
+    .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: var(--mono);
+        font-size: 0.6875rem;
+        line-height: 1;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--ash);
+        border: 1px solid var(--hairline-strong);
+        padding: 0.5rem 0.7rem;
+        border-radius: 0;
+        background: transparent;
+    }
+
+    .eyebrow .idx {
+        color: var(--wire);
+    }
+
+    /* Bordered terminal panel (squared corners). */
+    .panel {
+        border: 1px solid var(--hairline);
+        background: var(--panel);
+        border-radius: 0;
+        position: relative;
+    }
+
+    /* Card: bordered box, squared corners, hover strengthens the border. */
+    .card {
+        background: var(--panel);
+        border: 1px solid var(--hairline);
+        border-radius: 0;
+        padding: 1.5rem;
+        position: relative;
+    }
+
+    .card:hover {
+        border-color: var(--hairline-strong);
+    }
+
+    /* Pricing card: card + flex column, hover lifts border + wire top-rule. */
+    .pricing-card {
+        display: flex;
+        flex-direction: column;
+        background: var(--panel);
+        border: 1px solid var(--hairline);
+        border-top: 2px solid transparent;
+        border-radius: 0;
+        position: relative;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .pricing-card:hover {
+        border-color: var(--hairline-strong);
+        border-top-color: var(--wire);
+        box-shadow: 0 12px 40px -14px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Primary CTA — CREAM fill, ink text (the Hacktron button treatment). */
+    .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+        font-family: var(--mono);
+        font-size: 0.8125rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        background: var(--bone);
+        color: var(--ink);
+        padding: 0.85rem 1.4rem;
+        border: 1px solid var(--bone);
+        border-radius: 0;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+    }
+
+    .btn-primary:hover {
+        background: #FFFAF0;
+        box-shadow: 0 0 0 1px var(--hairline-strong), 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+    }
+
+    .btn-primary .btn-arrow,
+    .btn-ghost .btn-arrow {
+        transition: transform 0.25s ease;
+    }
+
+    .btn-primary:hover .btn-arrow,
+    .btn-ghost:hover .btn-arrow {
+        transform: translateX(3px);
+    }
+
+    /* Ghost CTA: transparent, hairline outline, bone text. */
+    .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+        font-family: var(--mono);
+        font-size: 0.8125rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        background: transparent;
+        color: var(--bone);
+        padding: 0.85rem 1.4rem;
+        border: 1px solid var(--hairline-strong);
+        border-radius: 0;
+        cursor: pointer;
+        text-decoration: none;
+        transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .btn-ghost:hover {
+        border-color: var(--bone);
+        background: rgba(242, 236, 221, 0.05);
+    }
+
+    /* Status pill: ● OPERATIONAL with a pulsing signal-green dot. */
+    .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: var(--mono);
+        font-size: 0.6875rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ash);
+        border: 1px solid var(--hairline);
+        padding: 0.35rem 0.6rem;
+        border-radius: 0;
+    }
+
+    .status-dot {
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 9999px;
+        background: var(--signal);
+        box-shadow: 0 0 0 0 rgba(63, 178, 127, 0.5);
+        animation: statusPulse 2.4s ease-in-out infinite;
+    }
+
+    /* Datasheet key/value rows with hairline dividers. */
+    .ds-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.55rem 0;
+        border-bottom: 1px solid var(--hairline);
+        font-family: var(--mono);
+        font-size: 0.8125rem;
+    }
+
+    .ds-row:last-child {
+        border-bottom: 0;
+    }
+
+    .ds-key {
+        color: var(--ash);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+    }
+
+    .ds-val {
+        color: var(--bone);
+    }
+
+    /* Corner brackets — L-shaped registration marks at the 4 corners. */
+    .brackets::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 2;
+        background-image:
+            linear-gradient(var(--hairline-strong), var(--hairline-strong)), linear-gradient(var(--hairline-strong), var(--hairline-strong)),
+            linear-gradient(var(--hairline-strong), var(--hairline-strong)), linear-gradient(var(--hairline-strong), var(--hairline-strong)),
+            linear-gradient(var(--hairline-strong), var(--hairline-strong)), linear-gradient(var(--hairline-strong), var(--hairline-strong)),
+            linear-gradient(var(--hairline-strong), var(--hairline-strong)), linear-gradient(var(--hairline-strong), var(--hairline-strong));
+        background-repeat: no-repeat;
+        background-size:
+            12px 1px, 1px 12px,
+            12px 1px, 1px 12px,
+            12px 1px, 1px 12px,
+            12px 1px, 1px 12px;
+        background-position:
+            0 0, 0 0,
+            100% 0, 100% 0,
+            0 100%, 0 100%,
+            100% 100%, 100% 100%;
+    }
+
+    /* Legacy crosshair ticks (kept for compatibility; unused). */
+    .corner-ticks {
+        position: relative;
+    }
+
+    /* FAQ indicator flips [ + ] → [ − ] on expand (pure CSS via aria-expanded). */
+    .faq-icon {
+        font-family: var(--mono);
+        color: var(--wire);
+    }
+
+    .faq-icon::before {
+        content: "[ + ]";
+    }
+
+    [aria-expanded="true"] .faq-icon::before {
+        content: "[ \2212 ]";
+    }
+
+    /* FAQ answer panels: CSS-grid accordion, no JS height measuring. */
+    [data-faq-panel] {
+        display: grid;
+        grid-template-rows: 0fr;
+        overflow: hidden;
+        transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-faq-panel][hidden] {
+        display: none;
+    }
+
+    [data-faq-item].is-open>[data-faq-panel] {
+        grid-template-rows: 1fr;
+    }
+
+    [data-faq-panel]>* {
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    /* Scroll-reveal initial hidden state; reveal.js toggles .is-visible. */
+    .reveal {
+        opacity: 0;
+        transform: translateY(16px);
+        transition:
+            opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+            transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+    }
+
+    /* Decorative hover micro-animations (Hacktron hr-* mirror). */
+    .hr-sprocket {
+        height: 6px;
+        width: 100%;
+        background-image: repeating-linear-gradient(90deg, var(--hairline-strong) 0 6px, transparent 6px 11px);
+        background-size: 11px 100%;
+        background-repeat: repeat-x;
+        opacity: 0.45;
+    }
+
+    .group:hover .hr-sprocket {
+        animation: hrSprocket 0.9s linear infinite;
+        opacity: 0.85;
+    }
+
+    .hr-diff {
+        transition: background-color 0.3s ease;
+    }
+
+    .group:hover .hr-diff {
+        animation: hrDiff 2.4s ease-in-out infinite;
+    }
+
+    .hr-flip {
+        display: inline-block;
+        transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    .group:hover .hr-flip {
+        transform: translateX(10px);
+        color: var(--bone);
+    }
+
+    .hr-taint line {
+        stroke: var(--bone);
+        stroke-dasharray: 200;
+        stroke-dashoffset: 200;
+        transition: stroke-dashoffset 0.6s ease;
+    }
+
+    .group:hover .hr-taint line {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Ticker emphasis. */
+[data-ticker-row] {
+    color: var(--ash);
+    transition: color 0.3s ease;
+}
+
+[data-ticker-row].is-active {
+    color: var(--bone);
+}
+
+/* Sticky header condenses on scroll (nav.js toggles .is-condensed). */
+[data-nav-header].is-condensed {
+    background: rgba(16, 10, 8, 0.92);
+    border-bottom-color: var(--hairline-strong);
+}
+
+@keyframes hrSprocket {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 11px 0;
+    }
+}
+
+@keyframes hrDiff {
+
+    0%,
+    100% {
+        background-color: transparent;
+    }
+
+    25% {
+        background-color: rgba(228, 72, 60, 0.16);
+    }
+
+    75% {
+        background-color: rgba(63, 178, 127, 0.16);
+    }
+}
+
+@keyframes statusPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(63, 178, 127, 0.5);
+    }
+
+    70% {
+        box-shadow: 0 0 0 6px rgba(63, 178, 127, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(63, 178, 127, 0);
+    }
+}
+
+/* Global visible focus indicator (Req 15.4). */
+:focus-visible {
+    outline: 2px solid var(--wire);
+    outline-offset: 2px;
+}
+
+/*
+ * Reduced-motion guard (Req 16.3, 16.4): reveals visible + all decorative
+ * animations off (marquee, sprocket/diff/flip/taint, status dot).
+ */
+@media (prefers-reduced-motion: reduce) {
+
+    .animate-marquee,
+    [data-marquee] {
+        animation: none !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    [data-faq-panel] {
+        transition: none;
+    }
+
+    .hr-sprocket,
+    .group:hover .hr-sprocket,
+    .group:hover .hr-diff {
+        animation: none !important;
+    }
+
+    .hr-flip,
+    .group:hover .hr-flip {
+        transform: none !important;
+    }
+
+    .hr-taint line {
+        stroke-dashoffset: 0 !important;
+        transition: none !important;
+    }
+
+    .status-dot {
+        animation: none !important;
+    }
+}

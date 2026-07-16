@@ -631,11 +631,11 @@
     </a>
 
     <!--
-      SCHEMATIC GRID FRAME — the whole page is a centered column framed by two
-      persistent vertical hairline rails (border-x), so it reads like a blueprint
+      SCHEMATIC GRID FRAME — the whole page is framed by two persistent
+      vertical hairline rails (border-x), so it reads like a blueprint
       / terminal viewport. Every section closes with a full-width hairline rule.
     -->
-    <div class="mx-auto max-w-content border-x border-hairline">
+    <div class="w-full border-x border-hairline">
 
         <!-- Announcement bar — thin top strip, mono, bordered bottom, dismissible. -->
         <div data-announcement class="relative border-b border-hairline bg-panel">
@@ -1232,6 +1232,8 @@
                         </div>
                     </div>
                 </div>
+
+                <div data-hud-dock aria-hidden="true"></div>
             </section>
 
             <hr class="border-hairline" />
@@ -1363,7 +1365,7 @@
         </div>
     </div>
 
-    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/main.js?v=5"></script>
 </body>
 
 </html>

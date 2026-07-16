@@ -19,7 +19,7 @@ import { initAccordion } from "./accordion.js";
 import { initTicker } from "./ticker.js";
 import { initCanvasWire } from "./canvasWire.js";
 import { initPixelStars } from "./pixelStars.js";
-import { initHud } from "./hud.js";
+import { initHud } from "./hud.js?v=5";
 
 // --- Single-source constants -------------------------------------------------
 

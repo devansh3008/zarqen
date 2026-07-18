@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog — Zarqen</title>
+    <meta name="description" content="Security notes for teams shipping modern software.">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --ink:#100A08; --panel:#150E0A; --bone:#F2ECDD; --ash:#8B8178; --wire:#E4483C; --line:rgba(242,236,221,.14); }
+        * { box-sizing:border-box; } html { background:var(--ink); scroll-behavior:smooth; }
+        body { margin:0; color:var(--bone); font-family:"Geist Mono",monospace; }
+        a { color:inherit; } .shell { width:100%; margin:auto; border-inline:1px solid var(--line); }
+        header { position:sticky; top:0; z-index:2; background:rgba(16,10,8,.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+        nav { width:min(100% - 48px, 1152px); min-height:68px; margin:auto; display:flex; justify-content:space-between; align-items:center; gap:20px; }
+        .logo img { display:block; height:24px; width:auto; } .navlinks { display:flex; align-items:center; gap:28px; font-size:12px; letter-spacing:.07em; text-transform:uppercase; color:var(--ash); }
+        .navlinks a { text-decoration:none; } .navlinks a:hover, .navlinks .active { color:var(--bone); }
+        .cta { display:inline-block; background:var(--bone); color:var(--ink); padding:11px 15px; text-decoration:none; font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+        main { width:min(100% - 48px, 1152px); margin:auto; padding:76px 0 30px; } .eyebrow { color:var(--wire); font-size:11px; text-transform:uppercase; letter-spacing:.2em; }
+        h1,h2 { font-family:Geist,system-ui,sans-serif; } h1 { max-width:750px; margin:18px 0; font-size:clamp(42px,7vw,82px); letter-spacing:-.045em; line-height:.98; }
+        .lead { max-width:620px; color:var(--ash); font-size:16px; line-height:1.7; } .rule { border:0; border-top:1px solid var(--line); margin:64px 0 0; }
+        .list { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+        .post { min-height:310px; background:var(--panel); padding:28px; display:flex; flex-direction:column; text-decoration:none; transition:background .2s; }
+        .post:hover { background:#20140f; } .tag,.date { font-size:11px; color:var(--ash); text-transform:uppercase; letter-spacing:.12em; }.tag { color:var(--wire); }
+        .post h2 { margin:22px 0 12px; font-size:26px; line-height:1.1; letter-spacing:-.025em; }.post p { color:var(--ash); font-size:13px; line-height:1.7; }.read { margin-top:auto; color:var(--bone); font-size:12px; text-transform:uppercase; letter-spacing:.08em; }
+        footer { border-top:1px solid var(--line); padding:28px max(24px, calc((100% - 1152px) / 2)); color:var(--ash); font-size:12px; display:flex; justify-content:space-between; gap:20px; }
+        @media(max-width:700px) { .navlinks { display:none; } .list { grid-template-columns:1fr; } main { padding-top:56px; } }
+    </style>
+</head>
+<body>
+    <header><div class="shell"><nav><a class="logo" href="index.html" aria-label="Zarqen home"><img src="assets/wordmark.svg?v=2" alt="Zarqen"></a><div class="navlinks"><a href="index.html#services">Services</a><a class="active" href="blog.html">Blog</a><a href="index.html#faq">FAQ</a></div><a class="cta" href="index.html">Book a review ↗</a></nav></div></header>
+    <div class="shell"><main><p class="eyebrow">// Zarqen field notes</p><h1>Security notes for teams moving fast.</h1><p class="lead">Practical guidance on securing AI products, modern SaaS, and the software you ship before it reaches production.</p><hr class="rule"><section class="list" aria-label="Blog posts">
+        <a class="post" href="blog/ai-app-security-before-launch.html"><span class="tag">AI Security</span><span class="date">July 18, 2026 · 6 min read</span><h2>What to test before shipping an AI application</h2><p>A focused pre-launch checklist for the vulnerabilities that matter most in agentic and LLM-powered products.</p><span class="read">Read article ↗</span></a>
+        <article class="post"><span class="tag">Application Security</span><span class="date">Coming soon</span><h2>Security review, threat model, or pentest?</h2><p>How to choose the right security engagement for your product’s current stage.</p><span class="read">In the works</span></article>
+        <article class="post"><span class="tag">Engineering</span><span class="date">Coming soon</span><h2>AI-generated code still needs a security review.</h2><p>The risks teams miss when velocity rises faster than their review process.</p><span class="read">In the works</span></article>
+    </section></main><footer><span>© Zarqen. All rights reserved.</span><span>// Secure before you ship</span></footer></div>
+</body>
+</html>

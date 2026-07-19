@@ -19,6 +19,7 @@ import { initAccordion } from "./accordion.js";
 import { initTicker } from "./ticker.js";
 import { initCanvasWire } from "./canvasWire.js";
 import { initPixelStars } from "./pixelStars.js";
+<<<<<<< HEAD
 import { initHud } from "./hud.js?v=5";
 
 // --- Single-source constants -------------------------------------------------
@@ -26,6 +27,14 @@ import { initHud } from "./hud.js?v=5";
 // The one booking action. Every [data-book] control routes here (placeholder —
 // swap for the real Calendly link before launch).
 export const CALENDLY_URL = "https://calendly.com/zarqen/security-review";
+=======
+import { initHud } from "./hud.js?v=5";
+
+// --- Single-source constants -------------------------------------------------
+
+// The one booking action. Every [data-book] control routes here.
+export const CALENDLY_URL = "https://calendly.com/devansh3008/zarqen-pre-ship-sec-review";
+>>>>>>> origin/master
 
 // The hero headline that the scramble/decode effect resolves to.
 export const HERO_TEXT = "Ship Fast. Don't Ship Vulnerabilities.";

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog — Zarqen</title>
+    <meta name="description" content="Security notes for teams shipping modern software.">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root{--ink:#080d1a;--panel:#111a31;--bone:#f8fafc;--ash:#94a3b8;--violet:#a78bfa;--mint:#2dd4bf;--line:rgba(148,163,184,.18)}
+        *{box-sizing:border-box} html{background:var(--ink);scroll-behavior:smooth} body{margin:0;color:var(--bone);font-family:Geist,system-ui,sans-serif;background:radial-gradient(900px 500px at 90% -10%,rgba(124,58,237,.20),transparent 70%),radial-gradient(700px 450px at -5% 40%,rgba(45,212,191,.09),transparent 70%),var(--ink)}
+        a{color:inherit}.shell{width:100%;margin:auto} header{position:sticky;top:0;z-index:2;background:rgba(8,13,26,.72);backdrop-filter:blur(18px);border-bottom:1px solid rgba(148,163,184,.12)}nav{width:min(100% - 48px,1152px);min-height:76px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:20px}.logo img{display:block;height:28px;width:auto}.navlinks{display:flex;align-items:center;gap:28px;font-size:13px;font-weight:500;color:var(--ash)}.navlinks a{text-decoration:none}.navlinks a:hover,.navlinks .active{color:var(--bone)}.cta{display:inline-block;background:linear-gradient(100deg,#8b5cf6,#6366f1);color:#fff;padding:12px 18px;border-radius:999px;text-decoration:none;font-size:13px;font-weight:600;box-shadow:0 10px 28px rgba(124,58,237,.28)}
+        main{width:min(100% - 48px,1152px);margin:auto;padding:112px 0 48px}.eyebrow{display:inline-flex;align-items:center;padding:8px 12px;border:1px solid rgba(167,139,250,.34);border-radius:999px;background:rgba(139,92,246,.10);color:#c4b5fd;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.16em}h1,h2{font-family:Geist,system-ui,sans-serif}h1{max-width:780px;margin:22px 0;font-size:clamp(48px,7vw,88px);letter-spacing:-.06em;line-height:.94}.lead{max-width:620px;color:#b8c3d5;font-size:18px;line-height:1.65}.rule{border:0;border-top:1px solid var(--line);margin:72px 0 0}
+        .list{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:16px;margin-top:28px}.post{min-height:330px;border:1px solid var(--line);border-radius:20px;background:rgba(17,26,49,.72);padding:28px;display:flex;flex-direction:column;text-decoration:none;box-shadow:0 16px 48px rgba(0,0,0,.14);transition:transform .25s,border-color .25s,background .25s}.post:first-child{background:linear-gradient(145deg,rgba(65,47,125,.52),rgba(17,26,49,.82))}.post:hover{transform:translateY(-6px);border-color:rgba(167,139,250,.58);background:rgba(25,36,65,.94)}.tag,.date{font-size:11px;font-weight:600;color:var(--ash);text-transform:uppercase;letter-spacing:.12em}.tag{color:var(--mint)}.date{margin-top:8px}.post h2{margin:24px 0 12px;font-size:28px;line-height:1.05;letter-spacing:-.04em}.post p{color:#b8c3d5;font-size:14px;line-height:1.7}.read{margin-top:auto;color:var(--bone);font-size:13px;font-weight:600}.read::after{content:' ↗';color:var(--violet)}footer{width:min(100% - 48px,1152px);margin:auto;border-top:1px solid var(--line);padding:32px 0 48px;color:var(--ash);font-size:13px;display:flex;justify-content:space-between;gap:20px}@media(max-width:700px){.navlinks{display:none}.list{grid-template-columns:1fr}.post{min-height:270px}main{padding-top:72px}}
+    </style>
+</head>
+<body>
+    <header><div class="shell"><nav><a class="logo" href="index.html" aria-label="Zarqen home"><img src="assets/wordmark.svg?v=2" alt="Zarqen"></a><div class="navlinks"><a href="index.html#services">Services</a><a class="active" href="blog.html">Blog</a><a href="index.html#faq">FAQ</a></div><a class="cta" href="index.html">Book a review ↗</a></nav></div></header>
+    <div class="shell"><main><p class="eyebrow">// Zarqen field notes</p><h1>Security notes for teams moving fast.</h1><p class="lead">Practical guidance on securing AI products, modern SaaS, and the software you ship before it reaches production.</p><hr class="rule"><section class="list" aria-label="Blog posts">
+        <a class="post" href="blog/ai-app-security-before-launch.html"><span class="tag">AI Security</span><span class="date">July 18, 2026 · 6 min read</span><h2>What to test before shipping an AI application</h2><p>A focused pre-launch checklist for the vulnerabilities that matter most in agentic and LLM-powered products.</p><span class="read">Read article ↗</span></a>
+        <article class="post"><span class="tag">Application Security</span><span class="date">Coming soon</span><h2>Security review, threat model, or pentest?</h2><p>How to choose the right security engagement for your product’s current stage.</p><span class="read">In the works</span></article>
+        <article class="post"><span class="tag">Engineering</span><span class="date">Coming soon</span><h2>AI-generated code still needs a security review.</h2><p>The risks teams miss when velocity rises faster than their review process.</p><span class="read">In the works</span></article>
+    </section></main><footer><span>© Zarqen. All rights reserved.</span><span>// Secure before you ship</span></footer></div>
+</body>
+</html>

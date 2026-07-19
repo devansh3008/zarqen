@@ -20,18 +20,12 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Tailwind's `flex` utility must not override the native hidden state. */
+[data-modal][hidden] {
+    display: none !important;
+}
+
 :root {
-<<<<<<< HEAD
-    --ink: #100A08;
-    --panel: #150E0A;
-    --bone: #F2ECDD;
-    --ash: #8B8178;
-    --wire: #E4483C;
-    --signal: #3FB27F;
-    --hairline: rgba(242, 236, 221, 0.14);
-    --hairline-strong: rgba(242, 236, 221, 0.30);
-    --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
-=======
     --ink: #080D1A;
     --panel: #111A31;
     --bone: #F8FAFC;
@@ -41,21 +35,13 @@
     --hairline: rgba(148, 163, 184, 0.18);
     --hairline-strong: rgba(203, 213, 225, 0.38);
     --mono: "Geist", system-ui, sans-serif;
->>>>>>> origin/master
 }
-
 html,
 body {
     background-color: var(--ink);
 }
 
 /* Geist Mono is the DEFAULT font for the whole page — the terminal look. */
-<<<<<<< HEAD
-body {
-    font-family: var(--mono);
-    color: var(--bone);
-}
-=======
 body {
     font-family: var(--mono);
     color: var(--bone);
@@ -107,7 +93,6 @@ body > .w-full.border-x { border-inline: 0; }
 #recognition h2, #recognition h3 { letter-spacing: -.045em; }
 footer { background: transparent !important; }
 @media (max-width:640px) { #hero { padding-top:2.5rem; padding-bottom:3.5rem; } #hero .panel { min-height:31rem; border-radius:1.5rem; } #hero h1 { font-size:clamp(3.1rem,14vw,4.6rem); } main > section { padding-top:4.5rem !important; padding-bottom:4.5rem !important; } }
->>>>>>> origin/master
 
 @layer components {
 
@@ -346,10 +331,10 @@ footer { background: transparent !important; }
         overflow: hidden;
     }
 
-    /* Scroll-reveal initial hidden state; reveal.js toggles .is-visible. */
+    /* Animations are optional: content remains visible if JavaScript is unavailable. */
     .reveal {
-        opacity: 0;
-        transform: translateY(16px);
+        opacity: 1;
+        transform: none;
         transition:
             opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
             transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);

@@ -169,42 +169,26 @@ export function initModal({ modal, triggers, calendlyUrl }) {
             return;
         }
 
-        // Build the inline-embed container Calendly hydrates into.
-        const widget = document.createElement("div");
-        widget.className = "calendly-inline-widget";
-        widget.setAttribute("data-url", calendlyUrl);
-        widget.style.minWidth = "320px";
-        widget.style.height = "420px";
-        mount.appendChild(widget);
+        // Calendly creates its own widget inside this plain mount element.
+        // Marking the parent as a widget as well causes the auto-loader to
+        // hydrate it a second time.
+        mount.replaceChildren();
+        mount.style.minWidth = "320px";
+        mount.style.width = "100%";
+        mount.style.height = "640px";
 
-        const initWidget = () => {
-            try {
-                if (window.Calendly && typeof window.Calendly.initInlineWidget === "function") {
-                    window.Calendly.initInlineWidget({ url: calendlyUrl, parentElement: widget });
-                } else {
-                    // Script present but API unavailable — reveal the fallback.
-                    showFallback();
-                }
-            } catch (err) {
-                showFallback();
-            }
-        };
-
-        // If Calendly is already available (e.g. re-init), use it directly.
-        if (window.Calendly && typeof window.Calendly.initInlineWidget === "function") {
-            initWidget();
-        } else {
-            // Reuse an existing script tag if one is already on the page.
-            let script = document.querySelector(`script[src="${CALENDLY_SCRIPT_SRC}"]`);
-            if (!script) {
-                script = document.createElement("script");
-                script.src = CALENDLY_SCRIPT_SRC;
-                script.async = true;
-                document.head.appendChild(script);
-            }
-            script.addEventListener("load", initWidget, { once: true });
-            script.addEventListener("error", showFallback, { once: true });
-        }
+        // A direct iframe is intentionally used instead of Calendly's auto-loader:
+        // it guarantees exactly one scheduler instance in this dialog.
+        const iframe = document.createElement("iframe");
+        const separator = calendlyUrl.includes("?") ? "&" : "?";
+        iframe.src = `${calendlyUrl}${separator}embed_domain=${encodeURIComponent(window.location.hostname)}&embed_type=Inline`;
+        iframe.title = "Schedule a security review";
+        iframe.loading = "lazy";
+        iframe.style.width = "100%";
+        iframe.style.height = "100%";
+        iframe.style.border = "0";
+        iframe.addEventListener("error", showFallback, { once: true });
+        mount.appendChild(iframe);
 
         // Safety net: if no Calendly iframe appears, surface the fallback so the
         // visitor can still reach the single conversion goal (Req 1.6).

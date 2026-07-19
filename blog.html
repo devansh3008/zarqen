@@ -10,32 +10,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
-<<<<<<< HEAD
-        :root { --ink:#100A08; --panel:#150E0A; --bone:#F2ECDD; --ash:#8B8178; --wire:#E4483C; --line:rgba(242,236,221,.14); }
-        * { box-sizing:border-box; } html { background:var(--ink); scroll-behavior:smooth; }
-        body { margin:0; color:var(--bone); font-family:"Geist Mono",monospace; }
-        a { color:inherit; } .shell { width:100%; margin:auto; border-inline:1px solid var(--line); }
-        header { position:sticky; top:0; z-index:2; background:rgba(16,10,8,.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
-        nav { width:min(100% - 48px, 1152px); min-height:68px; margin:auto; display:flex; justify-content:space-between; align-items:center; gap:20px; }
-        .logo img { display:block; height:24px; width:auto; } .navlinks { display:flex; align-items:center; gap:28px; font-size:12px; letter-spacing:.07em; text-transform:uppercase; color:var(--ash); }
-        .navlinks a { text-decoration:none; } .navlinks a:hover, .navlinks .active { color:var(--bone); }
-        .cta { display:inline-block; background:var(--bone); color:var(--ink); padding:11px 15px; text-decoration:none; font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
-        main { width:min(100% - 48px, 1152px); margin:auto; padding:76px 0 30px; } .eyebrow { color:var(--wire); font-size:11px; text-transform:uppercase; letter-spacing:.2em; }
-        h1,h2 { font-family:Geist,system-ui,sans-serif; } h1 { max-width:750px; margin:18px 0; font-size:clamp(42px,7vw,82px); letter-spacing:-.045em; line-height:.98; }
-        .lead { max-width:620px; color:var(--ash); font-size:16px; line-height:1.7; } .rule { border:0; border-top:1px solid var(--line); margin:64px 0 0; }
-        .list { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
-        .post { min-height:310px; background:var(--panel); padding:28px; display:flex; flex-direction:column; text-decoration:none; transition:background .2s; }
-        .post:hover { background:#20140f; } .tag,.date { font-size:11px; color:var(--ash); text-transform:uppercase; letter-spacing:.12em; }.tag { color:var(--wire); }
-        .post h2 { margin:22px 0 12px; font-size:26px; line-height:1.1; letter-spacing:-.025em; }.post p { color:var(--ash); font-size:13px; line-height:1.7; }.read { margin-top:auto; color:var(--bone); font-size:12px; text-transform:uppercase; letter-spacing:.08em; }
-        footer { border-top:1px solid var(--line); padding:28px max(24px, calc((100% - 1152px) / 2)); color:var(--ash); font-size:12px; display:flex; justify-content:space-between; gap:20px; }
-        @media(max-width:700px) { .navlinks { display:none; } .list { grid-template-columns:1fr; } main { padding-top:56px; } }
-=======
         :root{--ink:#080d1a;--panel:#111a31;--bone:#f8fafc;--ash:#94a3b8;--violet:#a78bfa;--mint:#2dd4bf;--line:rgba(148,163,184,.18)}
         *{box-sizing:border-box} html{background:var(--ink);scroll-behavior:smooth} body{margin:0;color:var(--bone);font-family:Geist,system-ui,sans-serif;background:radial-gradient(900px 500px at 90% -10%,rgba(124,58,237,.20),transparent 70%),radial-gradient(700px 450px at -5% 40%,rgba(45,212,191,.09),transparent 70%),var(--ink)}
         a{color:inherit}.shell{width:100%;margin:auto} header{position:sticky;top:0;z-index:2;background:rgba(8,13,26,.72);backdrop-filter:blur(18px);border-bottom:1px solid rgba(148,163,184,.12)}nav{width:min(100% - 48px,1152px);min-height:76px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:20px}.logo img{display:block;height:28px;width:auto}.navlinks{display:flex;align-items:center;gap:28px;font-size:13px;font-weight:500;color:var(--ash)}.navlinks a{text-decoration:none}.navlinks a:hover,.navlinks .active{color:var(--bone)}.cta{display:inline-block;background:linear-gradient(100deg,#8b5cf6,#6366f1);color:#fff;padding:12px 18px;border-radius:999px;text-decoration:none;font-size:13px;font-weight:600;box-shadow:0 10px 28px rgba(124,58,237,.28)}
         main{width:min(100% - 48px,1152px);margin:auto;padding:112px 0 48px}.eyebrow{display:inline-flex;align-items:center;padding:8px 12px;border:1px solid rgba(167,139,250,.34);border-radius:999px;background:rgba(139,92,246,.10);color:#c4b5fd;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.16em}h1,h2{font-family:Geist,system-ui,sans-serif}h1{max-width:780px;margin:22px 0;font-size:clamp(48px,7vw,88px);letter-spacing:-.06em;line-height:.94}.lead{max-width:620px;color:#b8c3d5;font-size:18px;line-height:1.65}.rule{border:0;border-top:1px solid var(--line);margin:72px 0 0}
         .list{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:16px;margin-top:28px}.post{min-height:330px;border:1px solid var(--line);border-radius:20px;background:rgba(17,26,49,.72);padding:28px;display:flex;flex-direction:column;text-decoration:none;box-shadow:0 16px 48px rgba(0,0,0,.14);transition:transform .25s,border-color .25s,background .25s}.post:first-child{background:linear-gradient(145deg,rgba(65,47,125,.52),rgba(17,26,49,.82))}.post:hover{transform:translateY(-6px);border-color:rgba(167,139,250,.58);background:rgba(25,36,65,.94)}.tag,.date{font-size:11px;font-weight:600;color:var(--ash);text-transform:uppercase;letter-spacing:.12em}.tag{color:var(--mint)}.date{margin-top:8px}.post h2{margin:24px 0 12px;font-size:28px;line-height:1.05;letter-spacing:-.04em}.post p{color:#b8c3d5;font-size:14px;line-height:1.7}.read{margin-top:auto;color:var(--bone);font-size:13px;font-weight:600}.read::after{content:' ↗';color:var(--violet)}footer{width:min(100% - 48px,1152px);margin:auto;border-top:1px solid var(--line);padding:32px 0 48px;color:var(--ash);font-size:13px;display:flex;justify-content:space-between;gap:20px}@media(max-width:700px){.navlinks{display:none}.list{grid-template-columns:1fr}.post{min-height:270px}main{padding-top:72px}}
->>>>>>> origin/master
     </style>
 </head>
 <body>

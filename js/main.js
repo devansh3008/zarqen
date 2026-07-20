@@ -19,11 +19,12 @@ import { initAccordion } from "./accordion.js";
 import { initTicker } from "./ticker.js";
 import { initCanvasWire } from "./canvasWire.js";
 import { initPixelStars } from "./pixelStars.js";
-import { initHud } from "./hud.js?v=5";
+import { initHud } from "./hud.js";
 
 // --- Single-source constants -------------------------------------------------
 
-// The one booking action. Every [data-book] control routes here.
+// The one booking action. Every [data-book] control routes here (placeholder —
+// swap for the real Calendly link before launch).
 export const CALENDLY_URL = "https://calendly.com/devansh3008/zarqen-pre-ship-sec-review";
 
 // The hero headline that the scramble/decode effect resolves to.
@@ -167,6 +168,7 @@ export function init() {
     //    corner dot-matrices, client/viewport readout, clock, scroll progress.
     initHud({ reduced });
 }
+
 // Run once the DOM is ready — or immediately if it already is (this module is
 // loaded with `type="module"`, which defers execution until after parsing).
 if (document.readyState === "loading") {
